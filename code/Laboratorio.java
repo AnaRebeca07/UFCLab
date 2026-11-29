@@ -3,6 +3,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+//Classe Laboratorio com atributos e construtor
+
 public class Laboratorio {
     private String identificador;
     private String nome;
@@ -81,8 +83,8 @@ public class Laboratorio {
     public void removerEquipamento(Equipamento equipamento){
         if (!equipamentos.contains(equipamento))
             throw new NullPointerException("Esse equipamento nao existe ou nao pertence a esse laboratorio.");
-        // if(equipamento.possuiEmprestimoNaoConcluido())
-        // excecao personalizada (regra de negocio)
+        if(equipamento.possuiEmprestimoNaoConcluido())
+            throw new RemocaoException("O equipamento possui emprestimo nao concluido e nao pode ser removido do laboratorio");
         equipamentos.remove(equipamento);
     }
 

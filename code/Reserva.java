@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+//Classe Reserva com atributos e construtor
+
 public class Reserva {
     private Solicitante solicitante;
     private Laboratorio laboratorio;
@@ -27,17 +29,15 @@ public class Reserva {
         if(solicitante != null)
             this.solicitante = solicitante;
         else
-            throw new NullPointerException("Usuario nao existe.");
+            throw new NullPointerException("Solicitante nao existe.");
         if(laboratorio != null)
             this.laboratorio = laboratorio;
         else
             throw new NullPointerException("Laboratorio nao existe.");
-
-        if(data != null)
-            this.data = data;
-        else
+        if(data == null)
             throw new IllegalArgumentException("Data nao pode ser nula.");
-
+        if(data.isBefore(LocalDate.now()))
+            throw new IllegalArgumentException("Erro na solicitacao da reserva: Data da reserva é antes da data atual. ");
         if(horaInicio == null)
             throw new NullPointerException("Horario nao pode ser nulo.");
         if(horaTermino == null)
@@ -46,6 +46,7 @@ public class Reserva {
             throw new IllegalArgumentException("Horario invalido.");
         if(horaTermino.isBefore(LocalTime.of(8,0)) || horaTermino.isAfter(LocalTime.of(22,0)) || !horaTermino.isAfter(horaInicio))
             throw new IllegalArgumentException("Horario invalido.");
+        this.data = data;
         this.horaInicio = horaInicio;
         this.horaTermino = horaTermino;
 
@@ -61,7 +62,6 @@ public class Reserva {
         return laboratorio;
     }
 
-    // depois pensamos na logica do solicitante
     public Solicitante getSolicitante() {
         return solicitante;
     }
@@ -82,6 +82,7 @@ public class Reserva {
 
     public void cancelar() {
         status = Status.CANCELADA;
+        System.out.println("A reserva foi cancelada. ");
     }
 
     public boolean concluida() {

@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 
+//Classe centro com atributos e contrutor
+
 public class Centro {
     private String nome;
     private List<Laboratorio> laboratorios = new ArrayList<>();
@@ -39,8 +41,8 @@ public class Centro {
     public void removerLaboratorio(Laboratorio laboratorio) {
         if (!laboratorios.contains(laboratorio))
             throw new NullPointerException("Laboratorio nao existe ou nao pertence a esse centro.");
-        // if(laboratorio.possuiReservaConfirmada())
-            // excecao personalizada (regra de negocio)
+        if(laboratorio.possuiReservaConfirmada())
+            throw new RemocaoException("O Laboratorio possui reserva confirmada e nao pode ser removido");
         laboratorios.remove(laboratorio);
     }
 }

@@ -2,7 +2,12 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-public class Gerenciador {
+//Classe Gerenciador, cuja funcionalidade é fazer ações no sistema
+
+public class  Gerenciador {
+
+    //Regra de negocio para soliciar a reserva do laboratorio
+
     public static Reserva solicitarReserva(Solicitante solicitante, Laboratorio laboratorio, LocalDate data, LocalTime horaInicio, LocalTime horaTermino) {
         List<Reserva> reservasConflitantesLaboratorio = laboratorio.listarReservasConflitantesLaboratorio(data, horaInicio, horaTermino);
         List<Reserva> reservasConflitantesSolicitante = solicitante.listarReservasConflitantesSolicitante(data, horaInicio, horaTermino);
@@ -24,6 +29,34 @@ public class Gerenciador {
                 throw new IllegalStateException("Erro ao fazer reserva: Limite de reservas atingido.");
         }
 
+        System.out.println("Reserva realizada com sucesso. ");
         return new Reserva(solicitante, laboratorio, data, horaInicio, horaTermino);
     }
+
+    //Regra de negocio para soliciar o emprestimo de um equipamento
+
+    public static Emprestimo solicitarEmprestimo(Solicitante solicitante, Equipamento equipamento, LocalDate dataRetirada, LocalDate previsaoDevolucao) {
+        if (equipamento.possuiEmprestimoNaoConcluido())
+            throw new IllegalStateException("Erro ao fazer emprestimo: O equipamento não esta disponivel");
+        else if (!solicitante.isAutorizado())
+            throw new IllegalStateException("Erro ao fazer emprestimo: O usuario nao tem autorizacao para fazer emprestimos.");
+        if(solicitante.getPrioridade() == 0) {
+            if (solicitante.listarEmprestimos().size() == solicitante.getLimiteEmprestimos())
+                throw new IllegalStateException("Erro ao fazer emprestimo: Limite de emprestimos atingido.");
+        }
+        System.out.println("Emprestimo realizado com sucesso");
+
+        if (solicitante.getPrioridade() == 1)
+            return new Emprestimo(solicitante, equipamento, dataRetirada, previsaoDevolucao);
+        else
+            return new Emprestimo(solicitante, equipamento, dataRetirada);
+    }
+
+    //Metodos
+
+    public void cancelarReserva(Reserva reserva) {
+        reserva.cancelar();
+    }
+
+    public void devolverEquipamento(Emprestimo emprestimo) { emprestimo.devolver(); }
 }

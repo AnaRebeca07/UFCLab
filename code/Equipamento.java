@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 
+//CLasse equipamento com atributos e construtor
+
 public class Equipamento {
     private String identificador;
     private String numeroPatrimonio;
@@ -82,7 +84,11 @@ public class Equipamento {
 
     // pela regra de negocio, so e possivel haver um emprestimo por vez por equipamento
     // por isso, o sistema checa apenas o ultimo emprestimo do historico
+
     public boolean possuiEmprestimoNaoConcluido() {
-        return !emprestimos.getLast().concluido();
+        if(emprestimos.isEmpty())
+            return false;
+        else
+            return !emprestimos.getLast().concluido();
     }
 }

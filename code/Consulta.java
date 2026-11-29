@@ -3,6 +3,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+//Classe consulta atributos e metodos static
+
 public class Consulta {
     private static List<Centro> centros = new ArrayList<>();
     private static List<Usuario> usuarios = new ArrayList<>();

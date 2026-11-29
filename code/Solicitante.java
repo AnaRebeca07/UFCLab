@@ -3,17 +3,20 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+//Classe abstrata Solicitante com atributos e construtor
+
 public abstract class Solicitante {
     protected List<Reserva> reservas = new ArrayList<>();
     protected List<Emprestimo> emprestimos = new ArrayList<>();
     protected String senha;
-    protected int prioridade, limiteReservas;
+    protected int prioridade, limiteReservas, limiteEmprestimos;
     protected boolean autorizado;
 
     public Solicitante (String senha) {
         setSenha(senha);
         setPrioridade();
         setLimiteReservas();
+        setLimiteEmprestimos();
         autorizado = true;
     }
 
@@ -29,6 +32,8 @@ public abstract class Solicitante {
 
     public abstract void setLimiteReservas();
 
+    public abstract void setLimiteEmprestimos();
+
     public int getPrioridade() {
         return prioridade;
     }
@@ -36,6 +41,8 @@ public abstract class Solicitante {
     public int getLimiteReservas() {
         return limiteReservas;
     }
+
+    public int getLimiteEmprestimos() { return limiteEmprestimos; }
 
     public boolean isAutorizado() {
         return autorizado;
@@ -84,6 +91,13 @@ public abstract class Solicitante {
     }
 
     public List<Emprestimo> listarEmprestimos(){
+        atualizarEmprestimos();
         return new ArrayList<Emprestimo>(this.emprestimos);
+    }
+
+    public void atualizarEmprestimos(){
+        for (Emprestimo emprestimo : emprestimos){
+            emprestimo.atualizarStatus();
+        }
     }
 }
