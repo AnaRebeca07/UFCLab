@@ -3,7 +3,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-//Classe consulta atributos e metodos static
+// classe cuja funcionalidade e imprimir relatorios e checar dados
 
 public class Consulta {
     private static List<Centro> centros = new ArrayList<>();
@@ -51,6 +51,8 @@ public class Consulta {
 
         return equipamentos;
     }
+
+    // checagem de identificadores unicos
 
     public static boolean numeroPatrimonioRepetido(String numeroPatrimonio) {
         List<Equipamento> equipamentos = listarTodosEquipamentos();

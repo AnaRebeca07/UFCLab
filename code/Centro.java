@@ -1,8 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-//Classe centro com atributos e contrutor
-
 public class Centro {
     private String nome;
     private List<Laboratorio> laboratorios = new ArrayList<>();
@@ -25,7 +23,7 @@ public class Centro {
         return nome;
     }
 
-    // metodos de regra de negocio a partir daqui
+    // metodos de regra de negocio
 
     public List<Laboratorio> listarLaboratorios(){
         return new ArrayList<Laboratorio>(this.laboratorios);

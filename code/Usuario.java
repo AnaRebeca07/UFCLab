@@ -1,8 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-//Classe abstrata Usuario com atributos e construtor
-
 public abstract class Usuario extends Solicitante {
     protected String nome;
     protected String email;
@@ -12,8 +10,10 @@ public abstract class Usuario extends Solicitante {
         super(senha);
         setNome(nome);
         setEmail(email);
+
         // identificador = Persistencia.criarIdentificadorUsuario();
 
+        Consulta.adicionarUsuario(this);
     }
 
     // setters e getters

@@ -1,7 +1,5 @@
 import java.time.LocalDate;
 
-//Classe Emprestimo com atributos e construtores com sobrecarga
-
 public class Emprestimo {
     private Solicitante solicitante;
     private Equipamento equipamento;
@@ -23,7 +21,7 @@ public class Emprestimo {
     }
     private Status status;
 
-    //Construtor para manutenção, em que o periodo de devolução é dado pelo proprio objeto
+    // construtor para manutencao, em que o periodo de devolucao e dado pelo proprio objeto
 
     public Emprestimo(Solicitante solicitante, Equipamento equipamento, LocalDate dataRetirada, LocalDate previsaoDevolucao) {
         if(solicitante != null)
@@ -34,12 +32,13 @@ public class Emprestimo {
             this.equipamento = equipamento;
         else
             throw new NullPointerException("Equipamento nao existe.");
+
         if(dataRetirada == null)
             throw new IllegalArgumentException("Data nao pode ser nula.");
         if (dataRetirada.isBefore(LocalDate.now()))
-            throw new IllegalArgumentException("Erro na solicitacao do emprestimo: Data de retirada do equipamento é antes da data atual. ");
+            throw new IllegalArgumentException("Erro na solicitacao do emprestimo: Data de retirada do equipamento e antes da data atual. ");
         if (!dataRetirada.isBefore(previsaoDevolucao))
-            throw new IllegalArgumentException("Erro na solicitacao do emprestimo: Data de retirada do equipamento é depois da previsao de devolucao");
+            throw new IllegalArgumentException("Erro na solicitacao do emprestimo: Data de retirada do equipamento e depois da previsao de devolucao");
         this.dataRetirada = dataRetirada;
         this.previsaoDevolucao = previsaoDevolucao;
         status = Status.ANDAMENTO;
@@ -48,7 +47,7 @@ public class Emprestimo {
         solicitante.adicionarEmprestimo(this);
     }
 
-    //Construtor para Discente, em que tem um periodo de devolução é dado pelo sistem
+    // construtor para usuario, em que tem um periodo de devolucao e dado pelo sistema
 
     public Emprestimo(Solicitante solicitante, Equipamento equipamento, LocalDate dataRetirada) {
         if(solicitante != null)
@@ -59,10 +58,11 @@ public class Emprestimo {
             this.equipamento = equipamento;
         else
             throw new NullPointerException("Equipamento nao existe.");
+
         if(dataRetirada == null)
             throw new IllegalArgumentException("Data nao pode ser nula.");
         if (dataRetirada.isBefore(LocalDate.now()))
-            throw new IllegalArgumentException("Erro na solicitacao do emprestimo: Data de retirada do equipamento é antes da data atual. ");
+            throw new IllegalArgumentException("Erro na solicitacao do emprestimo: Data de retirada do equipamento é antes da data atual.");
         this.dataRetirada = dataRetirada;
         this.previsaoDevolucao = dataRetirada.plusDays(15);
         status = Status.ANDAMENTO;
@@ -71,7 +71,7 @@ public class Emprestimo {
         solicitante.adicionarEmprestimo(this);
     }
 
-    //Regras de negocio
+    // metodos de regra de negocio
 
     public boolean concluido() {
         return this.status == Status.CONCLUIDO;
@@ -95,6 +95,4 @@ public class Emprestimo {
         else
             status = Status.ANDAMENTO;
     }
-
-
 }

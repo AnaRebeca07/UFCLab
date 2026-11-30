@@ -3,8 +3,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-//Classe Laboratorio com atributos e construtor
-
 public class Laboratorio {
     private String identificador;
     private String nome;
@@ -19,6 +17,7 @@ public class Laboratorio {
         setCentro(centro);
         setCapacidade(capacidade);
         setDescricao(descricao);
+
         // identificador = Persistencia.criarIdentificadorLaboratorio();
 
         centro.adicionarLaboratorio(this);
@@ -71,7 +70,7 @@ public class Laboratorio {
         return nome;
     }
 
-    // metodos de regra de negocio a partir daqui
+    // metodos de regra de negocio
 
     public void adicionarEquipamento(Equipamento equipamento) {
         if(equipamento != null)

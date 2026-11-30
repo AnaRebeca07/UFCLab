@@ -1,8 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-//CLasse equipamento com atributos e construtor
-
 public class Equipamento {
     private String identificador;
     private String numeroPatrimonio;
@@ -69,7 +67,7 @@ public class Equipamento {
         return laboratorio;
     }
 
-    // metodos de regra de negocio a partir daqui
+    // metodos de regra de negocio
 
     public List<Emprestimo> listarEmprestimos(){
         return new ArrayList<Emprestimo>(this.emprestimos);

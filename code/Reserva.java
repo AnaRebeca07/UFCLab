@@ -1,8 +1,6 @@
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-//Classe Reserva com atributos e construtor
-
 public class Reserva {
     private Solicitante solicitante;
     private Laboratorio laboratorio;
@@ -34,6 +32,7 @@ public class Reserva {
             this.laboratorio = laboratorio;
         else
             throw new NullPointerException("Laboratorio nao existe.");
+
         if(data == null)
             throw new IllegalArgumentException("Data nao pode ser nula.");
         if(data.isBefore(LocalDate.now()))
@@ -78,11 +77,10 @@ public class Reserva {
         return horaTermino;
     }
 
-    // metodos de regra de negocio a partir daqui
+    // metodos de regra de negocio
 
     public void cancelar() {
         status = Status.CANCELADA;
-        System.out.println("A reserva foi cancelada. ");
     }
 
     public boolean concluida() {

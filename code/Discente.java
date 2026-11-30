@@ -1,5 +1,3 @@
-//Classe Discente com atributos e construtor
-
 public class Discente extends Usuario {
     private String matricula;
 
@@ -23,7 +21,8 @@ public class Discente extends Usuario {
             throw new RepeticaoException("Erro ao cadastrar matricula: Matricula ja existe. ");
         this.matricula = matricula;
     }
-    //Metodos override
+
+    // metodos override
 
     @Override
     public String getCadastro() {
@@ -34,12 +33,13 @@ public class Discente extends Usuario {
     public void setLimiteReservas() {
         this.limiteReservas = 3;
     }
+
     @Override
     public void setLimiteEmprestimos() {
         this.limiteEmprestimos = 5;
     }
 
-    //Regras de negocio a partir daqui
+    // metodos de regra de negocio
 
     public void checarAutorizacao() {
         if(listarEmprestimosAtraso().isEmpty())

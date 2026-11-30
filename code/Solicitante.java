@@ -3,8 +3,6 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-//Classe abstrata Solicitante com atributos e construtor
-
 public abstract class Solicitante {
     protected List<Reserva> reservas = new ArrayList<>();
     protected List<Emprestimo> emprestimos = new ArrayList<>();
@@ -24,7 +22,7 @@ public abstract class Solicitante {
 
     public void setSenha(String senha) {
         if(senha.isEmpty())
-            throw new IllegalArgumentException("Erro ao cadastra senha: Campo vazio.");
+            throw new IllegalArgumentException("Erro ao cadastrar senha: Campo vazio.");
         this.senha = senha;
     }
 
@@ -92,7 +90,7 @@ public abstract class Solicitante {
 
     public List<Emprestimo> listarEmprestimos(){
         atualizarEmprestimos();
-        return new ArrayList<Emprestimo>(this.emprestimos);
+        return emprestimos;
     }
 
     public void atualizarEmprestimos(){

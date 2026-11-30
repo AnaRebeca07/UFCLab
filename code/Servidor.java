@@ -1,15 +1,9 @@
-//Classe Servidor com atributos e construtor
-
 public class Servidor extends Usuario{
     private String SIAPE;
 
     public Servidor(String nome, String email, String senha, String SIAPE){
         super(nome, email, senha);
-        if(SIAPE.isEmpty())
-            throw new IllegalArgumentException("Campo vazio.");
-        if(!SIAPE.matches("[0-9]+"))
-            throw new IllegalArgumentException("Nao e compativel.");
-        this.SIAPE = SIAPE;
+        setSIAPE(SIAPE);
 
         Consulta.adicionarUsuario(this);
     }
@@ -28,8 +22,6 @@ public class Servidor extends Usuario{
         this.SIAPE = SIAPE;
     }
 
-    //setters e getters com override
-
     @Override
     public String getCadastro() {
         return SIAPE;
@@ -39,8 +31,9 @@ public class Servidor extends Usuario{
     public void setLimiteReservas() {
         this.limiteReservas = 5;
     }
+
     @Override
     public void setLimiteEmprestimos() {
-        this.limiteReservas = 5;
+        this.limiteEmprestimos = 10;
     }
 }
