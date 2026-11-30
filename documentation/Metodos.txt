@@ -3,17 +3,18 @@ Metodos
 Centro
     listarLaboratorios()
     adicionarLaboratorio()
-    removerLaboatorio()
+    removerLaboratorio()
 
 Laboratorio
-    listarEquipamentos()
-    listarReservas()
-    listarReservasAtivas()
-    adicionarReserva()
-    possuiReservaAtiva()
-    listarReservasConflitantes()
     adicionarEquipamento()
     removerEquipamento()
+    listarEquipamentos()
+    adicionarReserva()
+    listarReservas()
+    listarReservasConfirmadas()
+    possuiReservaConfirmada()
+    listarReservasConflitantesLaboratorio()
+    possuiReservaConflitante()
 
 Equipamento
     listarEmprestimos()
@@ -21,17 +22,20 @@ Equipamento
     possuiEmprestimoNaoConcluido()
 
 Solicitante
-    listarReservas()
-    listarEmprestimos()
     adicionarReserva()
+    listarReservas()
+    listarReservasConfirmadas()
+    listarReservasConflitantesSolicitante()
     adicionarEmprestimo()
-    getPrioridade()
+    listarEmprestimos()
+    atualizarEmprestimos()
 
 Usuario extends Solicitante
-    getCadastro()
+    listarEmprestimosAtraso()
+    listarEmprestimosAndamento()
 
-Manutencao extends Solicitante
-    // metodos a serem adicionados
+Discente extends Usuario
+    checarAutorizacao()
 
 Consulta
     adicionarCentro()
@@ -40,18 +44,21 @@ Consulta
     listarUsuarios()
     listarTodosLaboratorios()
     listarTodosEquipamentos()
-    numeroPatrimonioRepetido()
-    cadastroRepetido()
     listarTodosEmprestimosAndamento()
     listarTodosEmprestimosAtraso()
+    consultarDisponibilidadeLaboratorio()
+    numeroPatrimonioRepetido()
+    cadastroRepetido()
 
 Gerenciador
-    reservar()
+    solicitarReserva()
+    solicitarEmprestimo()
+    cancelarReserva()
+    devolverEquipamento()
 
 Reserva
     cancelar()
 
 Emprestimo
-
-Chamavel
-    // interface ???
+    devolver()
+    atualizarStatus()
