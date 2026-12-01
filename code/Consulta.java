@@ -52,26 +52,6 @@ public class Consulta {
         return equipamentos;
     }
 
-    // checagem de identificadores unicos
-
-    public static boolean numeroPatrimonioRepetido(String numeroPatrimonio) {
-        List<Equipamento> equipamentos = listarTodosEquipamentos();
-
-        for(int i = 0;i < equipamentos.size();i++) {
-            if(equipamentos.get(i).getNumeroPatrimonio().equals(numeroPatrimonio))
-                return true;
-        }
-        return false;
-    }
-
-    public static boolean cadastroRepetido(String cadastro) {
-        for(int i = 0;i < usuarios.size();i++) {
-            if(usuarios.get(i).getCadastro().equals(cadastro))
-                return true;
-        }
-        return false;
-    }
-
     public static List<Emprestimo> listarTodosEmprestimosAndamento() {
         List<Emprestimo> todosEmprestimosAndamento = new ArrayList<>();
 
@@ -101,5 +81,36 @@ public class Consulta {
                 laboratoriosDisponiveis.add(laboratorios.get(i));
 
         return laboratoriosDisponiveis;
+    }
+
+    public static List<Equipamento> consultarDisponibilidadeEquipamento() {
+        List<Equipamento> equipamentos = listarTodosEquipamentos();
+        List<Equipamento> equipamentosDisponiveis = new ArrayList<>();
+
+        for(int i = 0;i < equipamentos.size();i++)
+            if(!equipamentos.get(i).possuiEmprestimoNaoConcluido())
+                equipamentosDisponiveis.add(equipamentos.get(i));
+
+        return equipamentosDisponiveis;
+    }
+
+    // checagem de identificadores unicos
+
+    public static boolean numeroPatrimonioRepetido(String numeroPatrimonio) {
+        List<Equipamento> equipamentos = listarTodosEquipamentos();
+
+        for(int i = 0;i < equipamentos.size();i++) {
+            if(equipamentos.get(i).getNumeroPatrimonio().equals(numeroPatrimonio))
+                return true;
+        }
+        return false;
+    }
+
+    public static boolean cadastroRepetido(String cadastro) {
+        for(int i = 0;i < usuarios.size();i++) {
+            if(usuarios.get(i).getCadastro().equals(cadastro))
+                return true;
+        }
+        return false;
     }
 }
