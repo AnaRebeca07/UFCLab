@@ -6,6 +6,7 @@ import java.util.List;
 public abstract class Solicitante {
     protected List<Reserva> reservas = new ArrayList<>();
     protected List<Emprestimo> emprestimos = new ArrayList<>();
+    protected String identificador;
     protected String senha;
     protected int prioridade, limiteReservas, limiteEmprestimos;
     protected boolean autorizado;
@@ -31,6 +32,15 @@ public abstract class Solicitante {
     public abstract void setLimiteReservas();
 
     public abstract void setLimiteEmprestimos();
+
+    public String getIdentificador() {
+        return identificador;
+    }
+
+    // acesso restrito ao pacote: usado somente pela Persistencia para gravar o arquivo
+    String getSenha() {
+        return senha;
+    }
 
     public int getPrioridade() {
         return prioridade;
@@ -90,7 +100,7 @@ public abstract class Solicitante {
 
     public List<Emprestimo> listarEmprestimos(){
         atualizarEmprestimos();
-        return emprestimos;
+        return new ArrayList<Emprestimo>(emprestimos);
     }
 
     public void atualizarEmprestimos(){

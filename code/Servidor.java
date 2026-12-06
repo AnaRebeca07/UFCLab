@@ -8,6 +8,14 @@ public class Servidor extends Usuario{
         Consulta.adicionarUsuario(this);
     }
 
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Servidor(String identificador, String nome, String email, String senha, String SIAPE){
+        super(identificador, nome, email, senha);
+        this.SIAPE = SIAPE;
+
+        Consulta.adicionarUsuario(this);
+    }
+
     // setters e getters
 
     private void setSIAPE(String SIAPE) {

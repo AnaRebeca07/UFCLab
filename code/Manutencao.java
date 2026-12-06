@@ -8,6 +8,23 @@ public class Manutencao extends Solicitante {
         if(!Consulta.listarCentros().contains(centro))
             throw new NullPointerException("O centro nao existe");
         this.centro = centro;
+
+        identificador = Persistencia.criarIdentificadorManutencao();
+
+        Consulta.adicionarManutencao(this);
+    }
+
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Manutencao (String identificador, String senha, Centro centro) {
+        super(senha);
+        this.identificador = identificador;
+        this.centro = centro;
+
+        Consulta.adicionarManutencao(this);
+    }
+
+    Centro getCentro() {
+        return centro;
     }
 
     // metodos de regra de negocio

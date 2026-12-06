@@ -8,6 +8,7 @@ import java.util.List;
 public class Consulta {
     private static List<Centro> centros = new ArrayList<>();
     private static List<Usuario> usuarios = new ArrayList<>();
+    private static List<Manutencao> manutencoes = new ArrayList<>();
 
     public static void adicionarCentro(Centro centro) {
         if(centro != null)
@@ -23,12 +24,23 @@ public class Consulta {
             throw new NullPointerException("Usuario nao existe.");
     }
 
+    public static void adicionarManutencao(Manutencao manutencao) {
+        if(manutencao != null)
+            manutencoes.add(manutencao);
+        else
+            throw new NullPointerException("Manutencao nao existe.");
+    }
+
     public static List<Centro> listarCentros() {
-        return centros;
+        return new ArrayList<>(centros);
     }
 
     public static List<Usuario> listarUsuarios() {
-        return usuarios;
+        return new ArrayList<>(usuarios);
+    }
+
+    public static List<Manutencao> listarManutencoes() {
+        return new ArrayList<>(manutencoes);
     }
 
     public static List<Laboratorio> listarTodosLaboratorios() {

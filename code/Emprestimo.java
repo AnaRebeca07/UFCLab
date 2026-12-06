@@ -71,6 +71,41 @@ public class Emprestimo {
         solicitante.adicionarEmprestimo(this);
     }
 
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    // (nao rejeita datas passadas, pois emprestimos antigos tambem precisam ser recarregados)
+    Emprestimo(Solicitante solicitante, Equipamento equipamento, LocalDate dataRetirada, LocalDate previsaoDevolucao, String status) {
+        this.solicitante = solicitante;
+        this.equipamento = equipamento;
+        this.dataRetirada = dataRetirada;
+        this.previsaoDevolucao = previsaoDevolucao;
+        this.status = Status.valueOf(status);
+
+        equipamento.adicionarEmprestimo(this);
+        solicitante.adicionarEmprestimo(this);
+    }
+
+    // getters usados pela Persistencia para gravar o arquivo
+
+    Solicitante getSolicitante() {
+        return solicitante;
+    }
+
+    Equipamento getEquipamento() {
+        return equipamento;
+    }
+
+    LocalDate getDataRetirada() {
+        return dataRetirada;
+    }
+
+    LocalDate getPrevisaoDevolucao() {
+        return previsaoDevolucao;
+    }
+
+    String getStatus() {
+        return status.name();
+    }
+
     // metodos de regra de negocio
 
     public boolean concluido() {

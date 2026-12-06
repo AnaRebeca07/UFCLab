@@ -55,6 +55,20 @@ public class Reserva {
         solicitante.adicionarReserva(this);
     }
 
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    // (nao rejeita datas passadas, pois reservas antigas tambem precisam ser recarregadas)
+    Reserva(Solicitante solicitante, Laboratorio laboratorio, LocalDate data, LocalTime horaInicio, LocalTime horaTermino, String status){
+        this.solicitante = solicitante;
+        this.laboratorio = laboratorio;
+        this.data = data;
+        this.horaInicio = horaInicio;
+        this.horaTermino = horaTermino;
+        this.status = Status.valueOf(status);
+
+        laboratorio.adicionarReserva(this);
+        solicitante.adicionarReserva(this);
+    }
+
     // getters
 
     public Laboratorio getLaboratorio() {
@@ -75,6 +89,11 @@ public class Reserva {
 
     public LocalTime getHoraTermino() {
         return horaTermino;
+    }
+
+    // nome do status (CONFIRMADA, CANCELADA ou CONCLUIDA), usado para gravar no arquivo
+    String getStatus() {
+        return status.name();
     }
 
     // metodos de regra de negocio

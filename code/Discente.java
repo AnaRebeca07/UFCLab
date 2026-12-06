@@ -8,6 +8,14 @@ public class Discente extends Usuario {
         Consulta.adicionarUsuario(this);
     }
 
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Discente(String identificador, String nome, String email, String senha, String matricula){
+        super(identificador, nome, email, senha);
+        this.matricula = matricula;
+
+        Consulta.adicionarUsuario(this);
+    }
+
     // setters e getters
 
     private void setMatricula(String matricula) {

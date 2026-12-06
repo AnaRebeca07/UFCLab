@@ -18,7 +18,18 @@ public class Laboratorio {
         setCapacidade(capacidade);
         setDescricao(descricao);
 
-        // identificador = Persistencia.criarIdentificadorLaboratorio();
+        identificador = Persistencia.criarIdentificadorLaboratorio();
+
+        centro.adicionarLaboratorio(this);
+    }
+
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Laboratorio(String identificador, String nome, Centro centro, String descricao, int capacidade){
+        this.identificador = identificador;
+        this.nome = nome;
+        this.centro = centro;
+        this.descricao = descricao;
+        this.capacidade = capacidade;
 
         centro.adicionarLaboratorio(this);
     }
