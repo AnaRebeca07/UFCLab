@@ -23,6 +23,11 @@ public class Centro {
         return nome;
     }
 
+    @Override
+    public String toString() {
+        return nome;
+    }
+
     // metodos de regra de negocio
 
     public List<Laboratorio> listarLaboratorios(){
