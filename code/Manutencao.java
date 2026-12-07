@@ -11,7 +11,7 @@ public class Manutencao extends Solicitante {
 
         identificador = Persistencia.criarIdentificadorManutencao();
 
-        Consulta.adicionarManutencao(this);
+        Consulta.adicionarEquipeManutencao(this);
     }
 
     // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
@@ -20,7 +20,7 @@ public class Manutencao extends Solicitante {
         this.identificador = identificador;
         this.centro = centro;
 
-        Consulta.adicionarManutencao(this);
+        Consulta.adicionarEquipeManutencao(this);
     }
 
     Centro getCentro() {

@@ -88,7 +88,7 @@ public class Persistencia {
             Files.write(USUARIOS, linhas);
 
             linhas = new ArrayList<>();
-            for (Manutencao m : Consulta.listarManutencoes())
+            for (Manutencao m : Consulta.listarEquipesManutencao())
                 linhas.add(montar(m.getIdentificador(), m.getSenha(), m.getCentro().getIdentificador()));
             Files.write(MANUTENCOES, linhas);
 

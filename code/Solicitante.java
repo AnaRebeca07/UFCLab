@@ -19,6 +19,10 @@ public abstract class Solicitante {
         autorizado = true;
     }
 
+    public boolean checarSenha(String senhaInserida) {
+        return senhaInserida.equals(senha);
+    }
+
     // setters e getters
 
     public void setSenha(String senha) {
@@ -72,9 +76,9 @@ public abstract class Solicitante {
     public List<Reserva> listarReservasConfirmadas() {
         List<Reserva> reservasConfirmadas = new ArrayList<>();
 
-        for(int i = 0;i < reservas.size();i++)
-            if(reservas.get(i).confirmada())
-                reservasConfirmadas.add(reservas.get(i));
+        for (Reserva reserva : reservas)
+            if (reserva.confirmada())
+                reservasConfirmadas.add(reserva);
 
         return reservasConfirmadas;
     }
@@ -83,10 +87,10 @@ public abstract class Solicitante {
         List<Reserva> reservasConfirmadas = listarReservasConfirmadas();
         List<Reserva> reservasConflitantesSolicitante = new ArrayList<>();
 
-        for(int i = 0;i < reservasConfirmadas.size();i++) {
-            if(data.equals(reservasConfirmadas.get(i).getData()))
-                if(horaInicio.isBefore(reservasConfirmadas.get(i).getHoraTermino()) || horaTermino.isAfter(reservasConfirmadas.get(i).getHoraInicio()))
-                    reservasConflitantesSolicitante.add(reservasConfirmadas.get(i));
+        for (Reserva reservasConfirmada : reservasConfirmadas) {
+            if (data.equals(reservasConfirmada.getData()))
+                if (horaInicio.isBefore(reservasConfirmada.getHoraTermino()) || horaTermino.isAfter(reservasConfirmada.getHoraInicio()))
+                    reservasConflitantesSolicitante.add(reservasConfirmada);
         }
         return reservasConflitantesSolicitante;
     }
@@ -100,7 +104,7 @@ public abstract class Solicitante {
 
     public List<Emprestimo> listarEmprestimos(){
         atualizarEmprestimos();
-        return new ArrayList<Emprestimo>(emprestimos);
+        return emprestimos;
     }
 
     public void atualizarEmprestimos(){
