@@ -5,11 +5,6 @@ import java.util.List;
 // classe cuja funcionalidade e realizar as acoes principais do sistema
 
 public class  Gerenciador {
-    private static String senha = "UFCLab@2026.2";
-
-    public static boolean checarSenha(String senhaInserida) {
-        return senhaInserida.equals(senha);
-    }
 
     // regra de negocio para soliciar a reserva do laboratorio
 

@@ -8,12 +8,6 @@ public class Manutencao extends Solicitante {
         if(!Consulta.listarCentros().contains(centro))
             throw new NullPointerException("O centro nao existe");
         this.centro = centro;
-
-        Consulta.adicionarEquipeManutencao(this);
-    }
-
-    public Centro getCentro() {
-        return centro;
     }
 
     // metodos de regra de negocio

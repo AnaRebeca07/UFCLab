@@ -8,7 +8,6 @@ import java.util.List;
 public class Consulta {
     private static List<Centro> centros = new ArrayList<>();
     private static List<Usuario> usuarios = new ArrayList<>();
-    private static List<Manutencao> equipesManutencao = new ArrayList<>();
 
     public static void adicionarCentro(Centro centro) {
         if(centro != null)
@@ -24,13 +23,6 @@ public class Consulta {
             throw new NullPointerException("Usuario nao existe.");
     }
 
-    public static void adicionarEquipeManutencao(Manutencao equipeManutencao) {
-        if(equipeManutencao != null)
-            equipesManutencao.add(equipeManutencao);
-        else
-            throw new NullPointerException("Equipe de manutencao nao existe.");
-    }
-
     public static List<Centro> listarCentros() {
         return centros;
     }
@@ -39,31 +31,11 @@ public class Consulta {
         return usuarios;
     }
 
-    public static List<Manutencao> listarEquipesManutencao() {
-        return equipesManutencao;
-    }
-
-    public static Usuario buscarUsuario(String cadastro) {
-        for (Usuario usuario : usuarios) {
-            if (usuario.getCadastro().equals(cadastro))
-                return usuario;
-        }
-        return null;
-    }
-
-    public static Manutencao buscarEquipeManutencao(Centro centro) {
-        for (Manutencao equipeManutencao : equipesManutencao) {
-            if (equipeManutencao.getCentro() == centro)
-                return equipeManutencao;
-        }
-        return null;
-    }
-
     public static List<Laboratorio> listarTodosLaboratorios() {
         List<Laboratorio> laboratorios = new ArrayList<>();
 
-        for (Centro centro : centros) {
-            laboratorios.addAll(centro.listarLaboratorios());
+        for(int i = 0; i < centros.size(); i++) {
+            laboratorios.addAll(centros.get(i).listarLaboratorios());
         }
 
         return laboratorios;
@@ -73,8 +45,8 @@ public class Consulta {
         List<Laboratorio> laboratorios = listarTodosLaboratorios();
         List<Equipamento> equipamentos = new ArrayList<>();
 
-        for (Laboratorio laboratorio : laboratorios) {
-            equipamentos.addAll(laboratorio.listarEquipamentos());
+        for(int i = 0;i < laboratorios.size();i++) {
+            equipamentos.addAll(laboratorios.get(i).listarEquipamentos());
         }
 
         return equipamentos;
@@ -83,8 +55,8 @@ public class Consulta {
     public static List<Emprestimo> listarTodosEmprestimosAndamento() {
         List<Emprestimo> todosEmprestimosAndamento = new ArrayList<>();
 
-        for (Usuario usuario : usuarios) {
-            todosEmprestimosAndamento.addAll(usuario.listarEmprestimosAndamento());
+        for(int i = 0;i < usuarios.size();i++) {
+            todosEmprestimosAndamento.addAll(usuarios.get(i).listarEmprestimosAndamento());
         }
 
         return todosEmprestimosAndamento;
@@ -93,8 +65,8 @@ public class Consulta {
     public static List<Emprestimo> listarTodosEmprestimosAtraso() {
         List<Emprestimo> todosEmprestimosAtraso = new ArrayList<>();
 
-        for (Usuario usuario : usuarios) {
-            todosEmprestimosAtraso.addAll(usuario.listarEmprestimosAtraso());
+        for(int i = 0;i < usuarios.size();i++) {
+            todosEmprestimosAtraso.addAll(usuarios.get(i).listarEmprestimosAtraso());
         }
 
         return todosEmprestimosAtraso;
@@ -104,9 +76,9 @@ public class Consulta {
         List<Laboratorio> laboratorios = listarTodosLaboratorios();
         List<Laboratorio> laboratoriosDisponiveis = new ArrayList<>();
 
-        for (Laboratorio laboratorio : laboratorios)
-            if (!laboratorio.possuiReservaConflitante(data, horaInicio, horaTermino))
-                laboratoriosDisponiveis.add(laboratorio);
+        for(int i = 0;i < laboratorios.size();i++)
+            if(!laboratorios.get(i).possuiReservaConflitante(data, horaInicio, horaTermino))
+                laboratoriosDisponiveis.add(laboratorios.get(i));
 
         return laboratoriosDisponiveis;
     }
@@ -115,9 +87,9 @@ public class Consulta {
         List<Equipamento> equipamentos = listarTodosEquipamentos();
         List<Equipamento> equipamentosDisponiveis = new ArrayList<>();
 
-        for (Equipamento equipamento : equipamentos)
-            if (!equipamento.possuiEmprestimoNaoConcluido())
-                equipamentosDisponiveis.add(equipamento);
+        for(int i = 0;i < equipamentos.size();i++)
+            if(!equipamentos.get(i).possuiEmprestimoNaoConcluido())
+                equipamentosDisponiveis.add(equipamentos.get(i));
 
         return equipamentosDisponiveis;
     }
@@ -127,16 +99,16 @@ public class Consulta {
     public static boolean numeroPatrimonioRepetido(String numeroPatrimonio) {
         List<Equipamento> equipamentos = listarTodosEquipamentos();
 
-        for (Equipamento equipamento : equipamentos) {
-            if (equipamento.getNumeroPatrimonio().equals(numeroPatrimonio))
+        for(int i = 0;i < equipamentos.size();i++) {
+            if(equipamentos.get(i).getNumeroPatrimonio().equals(numeroPatrimonio))
                 return true;
         }
         return false;
     }
 
     public static boolean cadastroRepetido(String cadastro) {
-        for (Usuario usuario : usuarios) {
-            if (usuario.getCadastro().equals(cadastro))
+        for(int i = 0;i < usuarios.size();i++) {
+            if(usuarios.get(i).getCadastro().equals(cadastro))
                 return true;
         }
         return false;
