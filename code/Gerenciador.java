@@ -60,4 +60,16 @@ public class  Gerenciador {
     }
 
     public void devolverEquipamento(Emprestimo emprestimo) { emprestimo.devolver(); }
+
+    public static void criarDiscente(String nome, String email, String senha, String matricula) {
+        Discente discente = new Discente(nome, email, senha, matricula);
+    }
+
+    public static void criarServidor(String nome, String email, String senha, String SIAPE) {
+        Servidor servidor = new Servidor(nome, email, senha, SIAPE);
+    }
+
+    public static void criarEquipeManutencao(String senha, Centro centro) {
+        Manutencao equipeManutencao = new Manutencao(senha, centro);
+    }
 }

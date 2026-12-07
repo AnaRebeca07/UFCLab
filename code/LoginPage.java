@@ -1,0 +1,134 @@
+import javax.swing.*;
+import java.awt.*;
+import java.io.IOException;
+import java.util.List;
+
+public class LoginPage extends JPanel {
+    private MainFrame mainFrame;
+
+    public LoginPage(MainFrame mainFrame, TipoUsuario tipoUsuario) {
+        this.mainFrame = mainFrame;
+
+        setLayout(new BorderLayout());
+        setBorder(
+                BorderFactory.createEmptyBorder(30, 50, 30, 50)
+        );
+
+        if(tipoUsuario == TipoUsuario.DISCENTE || tipoUsuario == TipoUsuario.SERVIDOR) {
+            JLabel loginLabel = new JLabel("Preencha os dados abaixo");
+            loginLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            loginLabel.setFont(new Font("SansSerif", Font.PLAIN, 18));
+            add(loginLabel, BorderLayout.NORTH);
+
+            JPanel loginForm = new JPanel(new GridLayout(2, 2, 20,20));
+            loginForm.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
+
+            JLabel usuarioLabel = new JLabel("Matrícula/SIAPE");
+            usuarioLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            JTextField usuarioText = new JTextField();
+            loginForm.add(usuarioLabel);
+            loginForm.add(usuarioText);
+
+            JLabel senhaLabel = new JLabel("Senha");
+            senhaLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            JPasswordField senhaText = new JPasswordField();
+            loginForm.add(senhaLabel);
+            loginForm.add(senhaText);
+
+            atualizarPagina(usuarioText, senhaText);
+
+            add(loginForm, BorderLayout.CENTER);
+
+            JPanel bottomBtns = new JPanel(new FlowLayout());
+
+            JButton homeButton = new JButton("Voltar");
+            homeButton.setFocusPainted(false);
+            homeButton.addActionListener(e -> {
+                mainFrame.showPage("HOME");
+            });
+            bottomBtns.add(homeButton);
+
+            JButton confirmarLogin = new JButton("Entrar");
+            confirmarLogin.setFocusPainted(false);
+            confirmarLogin.addActionListener(e -> {
+                Usuario usuario = Consulta.buscarUsuario(usuarioText.getText());
+                if(usuario == null || !usuario.checarSenha(senhaText.getText())) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Cadastro ou senha incorretos, tente novamente"
+                    );
+                    atualizarPagina(usuarioText, senhaText);
+                } else {
+                    Sessao.atualizarSessao(usuario, tipoUsuario);
+                    mainFrame.showPage("DASHBOARD");
+                }
+            });
+            bottomBtns.add(confirmarLogin);
+
+            add(bottomBtns, BorderLayout.SOUTH);
+        } else {
+            JPanel centroContainer = new JPanel(new GridLayout(2, 1, 20,20));
+
+            JLabel loginLabel = new JLabel("Selecione o centro");
+            loginLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            loginLabel.setFont(new Font("SansSerif", Font.PLAIN, 18));
+            centroContainer.add(loginLabel);
+
+            List<Centro> centros = Consulta.listarCentros();
+            JComboBox<Centro> centrosComboBox = new JComboBox<>();
+            for(Centro centro : centros) {
+                centrosComboBox.addItem(centro);
+            }
+            centroContainer.add(centrosComboBox);
+
+            add(centroContainer, BorderLayout.NORTH);
+
+            JPanel loginForm = new JPanel(new GridLayout(1, 2, 20,20));
+
+            JLabel senhaLabel = new JLabel("Senha");
+            senhaLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            JPasswordField senhaText = new JPasswordField();
+            loginForm.add(senhaLabel);
+            loginForm.add(senhaText);
+
+            add(loginForm, BorderLayout.CENTER);
+
+            JPanel bottomBtns = new JPanel(new FlowLayout());
+
+            JButton homeButton = new JButton("Voltar");
+            homeButton.setFocusPainted(false);
+            homeButton.addActionListener(e -> {
+                mainFrame.showPage("HOME");
+            });
+            bottomBtns.add(homeButton);
+
+            JButton confirmarLogin = new JButton("Entrar");
+            confirmarLogin.setFocusPainted(false);
+            confirmarLogin.addActionListener(e -> {
+                Manutencao equipeManutencao = Consulta.buscarEquipeManutencao((Centro) centrosComboBox.getSelectedItem());
+                if(equipeManutencao == null) {
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Cadastro ou senha incorretos, tente novamente"
+                    );
+                    atualizarPagina(senhaText);
+                } else {
+                    Sessao.atualizarSessao(equipeManutencao, tipoUsuario);
+                    mainFrame.showPage("DASHBOARD");
+                }
+            });
+            bottomBtns.add(confirmarLogin);
+
+            add(bottomBtns, BorderLayout.SOUTH);
+        }
+    }
+
+    private void atualizarPagina(JTextField usuarioText, JPasswordField senhaText) {
+        usuarioText.setText("Digite o cadastro");
+        senhaText.setText("Digite a senha");
+    }
+
+    private void atualizarPagina(JPasswordField senhaText) {
+        senhaText.setText("Digite a senha");
+    }
+}
