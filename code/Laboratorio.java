@@ -18,7 +18,18 @@ public class Laboratorio {
         setCapacidade(capacidade);
         setDescricao(descricao);
 
-        // identificador = Persistencia.criarIdentificadorLaboratorio();
+        identificador = Persistencia.criarIdentificadorLaboratorio();
+
+        centro.adicionarLaboratorio(this);
+    }
+
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Laboratorio(String identificador, String nome, Centro centro, String descricao, int capacidade){
+        this.identificador = identificador;
+        this.nome = nome;
+        this.centro = centro;
+        this.descricao = descricao;
+        this.capacidade = capacidade;
 
         centro.adicionarLaboratorio(this);
     }
@@ -105,9 +116,9 @@ public class Laboratorio {
     public List<Reserva> listarReservasConfirmadas() {
         List<Reserva> reservasConfirmadas = new ArrayList<>();
 
-        for(int i = 0;i < reservas.size();i++)
-            if(reservas.get(i).confirmada())
-                reservasConfirmadas.add(reservas.get(i));
+        for (Reserva reserva : reservas)
+            if (reserva.confirmada())
+                reservasConfirmadas.add(reserva);
 
         return reservasConfirmadas;
     }
@@ -120,10 +131,10 @@ public class Laboratorio {
         List<Reserva> reservasConfirmadas = listarReservasConfirmadas();
         List<Reserva> reservasConflitantesLaboratorio = new ArrayList<>();
 
-        for(int i = 0;i < reservasConfirmadas.size();i++) {
-            if(data.equals(reservasConfirmadas.get(i).getData()))
-                if(horaInicio.isBefore(reservasConfirmadas.get(i).getHoraTermino()) || horaTermino.isAfter(reservasConfirmadas.get(i).getHoraInicio()))
-                    reservasConflitantesLaboratorio.add(reservasConfirmadas.get(i));
+        for (Reserva reservasConfirmada : reservasConfirmadas) {
+            if (data.equals(reservasConfirmada.getData()))
+                if (horaInicio.isBefore(reservasConfirmada.getHoraTermino()) || horaTermino.isAfter(reservasConfirmada.getHoraInicio()))
+                    reservasConflitantesLaboratorio.add(reservasConfirmada);
         }
         return reservasConflitantesLaboratorio;
     }

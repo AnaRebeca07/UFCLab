@@ -15,7 +15,18 @@ public class Equipamento {
         setDescricao(descricao);
         setLaboratorio(laboratorio);
 
-        // identificador = Persistencia.criarIdentificadorEquipamento();
+        identificador = Persistencia.criarIdentificadorEquipamento();
+
+        laboratorio.adicionarEquipamento(this);
+    }
+
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Equipamento(String identificador, String numeroPatrimonio, String nome, String descricao, Laboratorio laboratorio){
+        this.identificador = identificador;
+        this.numeroPatrimonio = numeroPatrimonio;
+        this.nome = nome;
+        this.descricao = descricao;
+        this.laboratorio = laboratorio;
 
         laboratorio.adicionarEquipamento(this);
     }
@@ -49,6 +60,10 @@ public class Equipamento {
             this.laboratorio = laboratorio;
         else
             throw new NullPointerException("Laboratorio nao existe.");
+    }
+
+    public String getIdentificador() {
+        return identificador;
     }
 
     public String getNumeroPatrimonio(){

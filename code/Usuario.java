@@ -4,16 +4,22 @@ import java.util.List;
 public abstract class Usuario extends Solicitante {
     protected String nome;
     protected String email;
-    protected String identificador;
 
     public Usuario(String nome, String email, String senha){
         super(senha);
         setNome(nome);
         setEmail(email);
 
-        // identificador = Persistencia.criarIdentificadorUsuario();
+        identificador = Persistencia.criarIdentificadorUsuario();
+        // o registro em Consulta e feito nas subclasses, depois que matricula/SIAPE forem validados
+    }
 
-        Consulta.adicionarUsuario(this);
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Usuario(String identificador, String nome, String email, String senha){
+        super(senha);
+        this.identificador = identificador;
+        this.nome = nome;
+        this.email = email;
     }
 
     // setters e getters

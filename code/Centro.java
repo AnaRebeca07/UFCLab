@@ -2,11 +2,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Centro {
+    private String identificador;
     private String nome;
     private List<Laboratorio> laboratorios = new ArrayList<>();
 
     public Centro(String nome){
         setNome(nome);
+
+        identificador = Persistencia.criarIdentificadorCentro();
+
+        Consulta.adicionarCentro(this);
+    }
+
+    // construtor usado somente pela Persistencia ao carregar o arquivo: confia nos dados salvos
+    Centro(String identificador, String nome){
+        this.identificador = identificador;
+        this.nome = nome;
 
         Consulta.adicionarCentro(this);
     }
@@ -19,7 +30,16 @@ public class Centro {
         this.nome = nome;
     }
 
+    public String getIdentificador() {
+        return identificador;
+    }
+
     public String getNome() {
+        return nome;
+    }
+
+    @Override
+    public String toString() {
         return nome;
     }
 
