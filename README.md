@@ -46,7 +46,13 @@ Classe que tem a função de listar as informações relevantes do sistema, alé
 Classe que tem a função de realizar todas as ações principais do sistema: solicitar reserva e empréstimos, cancelar reservas e devolver equipamentos. Além disso, realiza o cadastro de novos objetos.
 
 # Como utilizar o sistema
-O sistema baseia-se em dois tipos de entradas:
-1- Usuários:
-1.1 - Cadastro ou login de Usuário
-1.2 - Página do usuário, em que é possível acompanhar os empréstimos atuais, consultar o histórico de empréstimos e reservas anteriores. Caso o usuário seja discente, ele pode 
+O sistema baseia-se em dois tipos de entradas:                                                                                      
+1- Usuários:                                                                                                                        
+1.1 - Cadastro ou login de Usuário.                                                                                                 
+1.2 - Página do usuário, em que é possível acompanhar os empréstimos atuais, consultar o histórico de empréstimos e reservas anteriores. Caso o usuário seja discente, ele pode perder a autorização para solicitar empréstimos caso atrase na devolução do equipamento.                                                                                                                        
+1.3 - Página para solicitar reservas e empréstimos.                                                                                 
+
+2 - Administrador do sistema:                                                                                                       
+2.1 - Cadastro de Centros, laboratórios, equipamento e equipes de manutenção.                                                       2.2 - Em cada página, é possível fazer listagem de informações importantes.                                                         
+2.3 - A equipe de Manutenção pode fazer reservas e empréstimo, indicando que o laboratório e o equipamento respectivamente estão indisponíveis. 
+
