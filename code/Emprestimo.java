@@ -5,9 +5,9 @@ public class Emprestimo {
     private Equipamento equipamento;
     private LocalDate dataRetirada, previsaoDevolucao;
     private enum Status {
-        CONCLUIDO("concluido"),
-        ANDAMENTO("em andamento"),
-        ATRASO("atrasado");
+        CONCLUIDO("CONCLUÍDO"),
+        ANDAMENTO("EM ANDAMENTO"),
+        ATRASO("ATRASADO");
 
         private final String descricao;
 
@@ -104,6 +104,11 @@ public class Emprestimo {
 
     String getStatus() {
         return status.name();
+    }
+
+    @Override
+    public String toString() {
+        return equipamento.getNome()+ " / " + dataRetirada.toString() + "/ " + status.descricao;
     }
 
     // metodos de regra de negocio

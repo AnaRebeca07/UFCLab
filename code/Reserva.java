@@ -7,9 +7,9 @@ public class Reserva {
     private LocalDate data;
     private LocalTime horaInicio, horaTermino;
     private enum Status {
-        CONCLUIDA("concluida"),
-        CONFIRMADA("confirmada"),
-        CANCELADA("cancelada");
+        CONCLUIDA("CONCLUÍDA"),
+        CONFIRMADA("CONFIRMADA"),
+        CANCELADA("CANCELADA");
 
         private final String descricao;
 
@@ -96,6 +96,11 @@ public class Reserva {
         return status.name();
     }
 
+    @Override
+    public String toString() {
+        return laboratorio.getNome()+ " / " + data.toString() + "/ " + status.descricao;
+    }
+
     // metodos de regra de negocio
 
     public void cancelar() {
@@ -112,5 +117,12 @@ public class Reserva {
 
     public boolean cancelada() {
         return this.status == Reserva.Status.CANCELADA;
+    }
+
+    public void atualizarStatus() {
+        if(concluida())
+            return;
+        if(LocalDate.now().isAfter(data) && LocalTime.now().isAfter(horaTermino))
+            status = Status.CONCLUIDA;
     }
 }

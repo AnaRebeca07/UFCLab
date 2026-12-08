@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.util.List;
 
@@ -55,12 +57,17 @@ public class LoginPage extends JPanel {
                 if(usuario == null || !usuario.checarSenha(senhaText.getText())) {
                     JOptionPane.showMessageDialog(
                             this,
-                            "Cadastro ou senha incorretos, tente novamente"
+                            "Cadastro ou senha incorretos, tente novamente",
+                            "Bloqueado",
+                            JOptionPane.ERROR_MESSAGE
                     );
                     atualizarPagina(usuarioText, senhaText);
                 } else {
-                    Sessao.atualizarSessao(usuario, tipoUsuario);
-                    mainFrame.showPage("DASHBOARD");
+                    Sessao.atualizarSessao(usuario);
+                    if(tipoUsuario == TipoUsuario.DISCENTE)
+                        mainFrame.showPage("DASHBOARD_1");
+                    else
+                        mainFrame.showPage("DASHBOARD_2");
                 }
             });
             bottomBtns.add(confirmarLogin);
@@ -79,6 +86,17 @@ public class LoginPage extends JPanel {
             for(Centro centro : centros) {
                 centrosComboBox.addItem(centro);
             }
+            addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentShown(ComponentEvent e) {
+                    Centro selecionado = (Centro) centrosComboBox.getSelectedItem();
+                    centrosComboBox.removeAllItems();
+                    for (Centro c : Consulta.listarCentros())
+                        centrosComboBox.addItem(c);
+                    if (selecionado != null)
+                        centrosComboBox.setSelectedItem(selecionado);
+                }
+            });
             centroContainer.add(centrosComboBox);
 
             add(centroContainer, BorderLayout.NORTH);
@@ -105,16 +123,19 @@ public class LoginPage extends JPanel {
             JButton confirmarLogin = new JButton("Entrar");
             confirmarLogin.setFocusPainted(false);
             confirmarLogin.addActionListener(e -> {
+                String senha = senhaText.getText();
                 Manutencao equipeManutencao = Consulta.buscarEquipeManutencao((Centro) centrosComboBox.getSelectedItem());
-                if(equipeManutencao == null) {
+                if(equipeManutencao == null || !equipeManutencao.checarSenha(senha)) {
                     JOptionPane.showMessageDialog(
                             this,
-                            "Cadastro ou senha incorretos, tente novamente"
+                            "Senha incorreta, tente novamente",
+                            "Bloqueado",
+                            JOptionPane.ERROR_MESSAGE
                     );
                     atualizarPagina(senhaText);
                 } else {
-                    Sessao.atualizarSessao(equipeManutencao, tipoUsuario);
-                    mainFrame.showPage("DASHBOARD");
+                    Sessao.atualizarSessao(equipeManutencao);
+                    mainFrame.showPage("DASHBOARD_3");
                 }
             });
             bottomBtns.add(confirmarLogin);
@@ -125,10 +146,10 @@ public class LoginPage extends JPanel {
 
     private void atualizarPagina(JTextField usuarioText, JPasswordField senhaText) {
         usuarioText.setText("Digite o cadastro");
-        senhaText.setText("Digite a senha");
+        senhaText.setText("");
     }
 
     private void atualizarPagina(JPasswordField senhaText) {
-        senhaText.setText("Digite a senha");
+        senhaText.setText("");
     }
 }

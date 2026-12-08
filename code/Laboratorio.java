@@ -12,7 +12,7 @@ public class Laboratorio {
     private List<Equipamento> equipamentos = new ArrayList<>();
     private List<Reserva> reservas = new ArrayList<>();
 
-    public Laboratorio(String nome, Centro centro, String descricao, int capacidade){
+    public Laboratorio(String nome, Centro centro, String descricao, String capacidade){
         setNome(nome);
         setCentro(centro);
         setCapacidade(capacidade);
@@ -42,10 +42,13 @@ public class Laboratorio {
         this.nome = nome;
     }
 
-    public void setCapacidade(int capacidade) {
-        if(capacidade <= 0 || capacidade > 50)
+    public void setCapacidade(String capacidadeTexto) {
+        if(!capacidadeTexto.matches("[0-9]+"))
+            throw new IllegalArgumentException("Erro ao cadastrar capacidade: Nao e compativel");
+        int capacidadeInt = Integer.parseInt(capacidadeTexto);
+        if(capacidadeInt <= 0 || capacidadeInt > 50)
             throw new IllegalArgumentException("Capacidade invalida.");
-        this.capacidade = capacidade;
+        this.capacidade = capacidadeInt;
     }
 
     public void setCentro(Centro centro) {
@@ -81,6 +84,11 @@ public class Laboratorio {
         return nome;
     }
 
+    @Override
+    public String toString() {
+        return identificador + " - " + nome;
+    }
+
     // metodos de regra de negocio
 
     public void adicionarEquipamento(Equipamento equipamento) {
@@ -110,6 +118,7 @@ public class Laboratorio {
     }
 
     public List<Reserva> listarReservas(){
+        atualizarReservas();
         return new ArrayList<Reserva>(this.reservas);
     }
 
@@ -141,5 +150,11 @@ public class Laboratorio {
 
     public boolean possuiReservaConflitante(LocalDate data, LocalTime horaInicio, LocalTime horaTermino) {
         return !listarReservasConflitantesLaboratorio(data, horaInicio, horaTermino).isEmpty();
+    }
+
+    public void atualizarReservas(){
+        for (Reserva reserva : reservas){
+            reserva.atualizarStatus();
+        }
     }
 }

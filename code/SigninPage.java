@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.util.List;
 
@@ -111,6 +113,17 @@ public class SigninPage extends JPanel {
             for(Centro centro : centros) {
                 centrosComboBox.addItem(centro);
             }
+            addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentShown(ComponentEvent e) {
+                    Centro selecionado = (Centro) centrosComboBox.getSelectedItem();
+                    centrosComboBox.removeAllItems();
+                    for (Centro c : Consulta.listarCentros())
+                        centrosComboBox.addItem(c);
+                    if (selecionado != null)
+                        centrosComboBox.setSelectedItem(selecionado);
+                }
+            });
             centroContainer.add(centrosComboBox);
 
             add(centroContainer, BorderLayout.NORTH);
@@ -254,14 +267,14 @@ public class SigninPage extends JPanel {
         nomeText.setText("Digite nome e sobrenome");
         usuarioText.setText("Digite o cadastro");
         emailText.setText("Digite o e-mail institucional");
-        senhaText.setText("Digite a senha");
+        senhaText.setText("");
         confirmarSignin.setText("Cadastrar-se");
         confirmarSignin.setEnabled(true);
     }
 
     private void atualizarPagina(JLabel signinLabel, JPasswordField senhaText, JButton confirmarSignin) {
         signinLabel.setText("Selecione o centro para associar-se");
-        senhaText.setText("Digite a senha");
+        senhaText.setText("");
         confirmarSignin.setText("Cadastrar-se");
         confirmarSignin.setEnabled(true);
     }

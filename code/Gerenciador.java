@@ -72,4 +72,16 @@ public class  Gerenciador {
     public static void criarEquipeManutencao(String senha, Centro centro) {
         Manutencao equipeManutencao = new Manutencao(senha, centro);
     }
+
+    public static void criarLaboratorio(String nome, Centro centro, String descricao, String capacidade) {
+        Laboratorio laboratorio = new Laboratorio(nome, centro, descricao, capacidade);
+    }
+
+    public static void criarEquipamento(String numeroPatrimonio, String nome, String descricao, Laboratorio laboratorio) {
+        Equipamento equipamento = new Equipamento(numeroPatrimonio, nome, descricao, laboratorio);
+    }
+
+    public static void criarCentro(String nome) {
+        Centro centro = new Centro(nome);
+    }
 }

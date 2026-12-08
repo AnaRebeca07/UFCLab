@@ -19,7 +19,7 @@ public class SelectionPage extends JPanel {
             titulo.setText("Selecione uma opção para cadastrar-se");
         add(titulo, BorderLayout.NORTH);
 
-        JPanel btnContainer = new JPanel(new GridLayout(1, 3, 20,20));
+        JPanel btnContainer = new JPanel(new GridLayout(3, 1, 20,20));
         btnContainer.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
 
         JButton btnDiscente = new JButton("Discente");

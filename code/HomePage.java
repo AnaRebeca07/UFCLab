@@ -25,15 +25,16 @@ public class HomePage extends JPanel {
         btnSignin.setFocusPainted(false);
         btnSignin.addActionListener(e -> mainFrame.showPage("SIGNIN"));
 
-        JPanel homeContainer = new JPanel(new GridLayout(1, 2, 20, 20));
+        JPanel homeContainer = new JPanel(new GridLayout(3, 1, 20, 20));
         homeContainer.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
-
-        homeContainer.add(btnLogin);
-        homeContainer.add(btnSignin);
-        add(homeContainer, BorderLayout.CENTER);
 
         JButton btnManage = new JButton("Gerenciar sistema");
         btnManage.setFocusPainted(false);
-        add(btnManage, BorderLayout.SOUTH);
+        btnManage.addActionListener(e-> mainFrame.showPage("MANAGE"));
+
+        homeContainer.add(btnLogin);
+        homeContainer.add(btnSignin);
+        homeContainer.add(btnManage);
+        add(homeContainer, BorderLayout.CENTER);
     }
 }

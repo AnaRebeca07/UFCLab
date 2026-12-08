@@ -10,7 +10,7 @@ public class MainFrame extends JFrame {
         super("UFCLab");
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setSize(1000, 600);
         setLocationRelativeTo(null);
 
         cardLayout = new CardLayout();
@@ -40,9 +40,25 @@ public class MainFrame extends JFrame {
         container.add(signinPage2, "SIGNIN_FORM_2");
         container.add(signinPage3, "SIGNIN_FORM_3");
 
-        Dashboard dashboard = new Dashboard(this);
+        Dashboard dashboard1 = new Dashboard(this, TipoUsuario.DISCENTE);
+        Dashboard dashboard2 = new Dashboard(this, TipoUsuario.SERVIDOR);
+        Dashboard dashboard3 = new Dashboard(this, TipoUsuario.MANUTENCAO);
 
-        container.add(dashboard, "DASHBOARD");
+        container.add(dashboard1, "DASHBOARD_1");
+        container.add(dashboard2, "DASHBOARD_2");
+        container.add(dashboard3, "DASHBOARD_3");
+
+        ManagePage managePage = new ManagePage(this);
+
+        container.add(managePage, "MANAGE");
+
+        CentroPage centroPage = new CentroPage(this);
+        LabPage labPage = new LabPage(this);
+        EquipPage equipPage = new EquipPage(this);
+
+        container.add(centroPage, "CENTRO");
+        container.add(labPage, "LAB");
+        container.add(equipPage, "EQUIP");
 
         add(container);
 

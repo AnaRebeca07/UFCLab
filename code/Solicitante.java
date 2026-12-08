@@ -70,10 +70,12 @@ public abstract class Solicitante {
     }
 
     public List<Reserva> listarReservas(){
+        atualizarReservas();
         return new ArrayList<Reserva>(this.reservas);
     }
 
     public List<Reserva> listarReservasConfirmadas() {
+        atualizarReservas();
         List<Reserva> reservasConfirmadas = new ArrayList<>();
 
         for (Reserva reserva : reservas)
@@ -107,9 +109,26 @@ public abstract class Solicitante {
         return emprestimos;
     }
 
+    public List<Emprestimo> listarEmprestimosAndamento() {
+        atualizarEmprestimos();
+        List<Emprestimo> emprestimosAndamento = new ArrayList<>();
+
+        for (Emprestimo emprestimo : emprestimos)
+            if (emprestimo.andamento())
+                emprestimosAndamento.add(emprestimo);
+
+        return emprestimosAndamento;
+    }
+
     public void atualizarEmprestimos(){
         for (Emprestimo emprestimo : emprestimos){
             emprestimo.atualizarStatus();
+        }
+    }
+
+    public void atualizarReservas(){
+        for (Reserva reserva : reservas){
+            reserva.atualizarStatus();
         }
     }
 }

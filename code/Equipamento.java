@@ -82,6 +82,11 @@ public class Equipamento {
         return laboratorio;
     }
 
+    @Override
+    public String toString() {
+        return identificador + " - " + nome;
+    }
+
     // metodos de regra de negocio
 
     public List<Emprestimo> listarEmprestimos(){

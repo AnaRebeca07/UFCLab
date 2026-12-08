@@ -113,7 +113,6 @@ public class Persistencia {
 
     //                  carregar dados salvos anteriormente
     // deve ser chamado uma unica vez, no inicio do programa, antes de cadastrar qualquer coisa
-    // devolve true se leu tudo sem problemas (ou se ainda nao ha arquivos) e false se houve erro
     // a ordem importa: cada arquivo so referencia objetos de arquivos lidos antes dele
 
     public static void carregar() throws IOException {
@@ -156,10 +155,10 @@ public class Persistencia {
                 new Emprestimo(solicitantes.get(e[0]), equipamentos.get(e[1]), LocalDate.parse(e[2]), LocalDate.parse(e[3]), e[4]);
 
         } catch (IOException e) {
-            throw new IOException("Erro ao ler os arquivos: ");
+            throw new IOException("Erro ao ler os arquivos");
         } catch (RuntimeException e) {
             // linha incompleta, identificador inexistente, data invalida...
-            throw new RuntimeException("Arquivo de dados invalido ou corrompido: ");
+            throw new RuntimeException("Arquivo de dados invalido ou corrompido");
         }
     }
 
@@ -176,6 +175,7 @@ public class Persistencia {
                 registros.add(dividir(linha));
         return registros;
     }
+
     //String... significa que o metodo aceita varios parametros do tipo String (0 a muitos)
     private static String montar(String... campos) {
         StringBuilder linha = new StringBuilder();
